@@ -1,10 +1,14 @@
 Welcome to the JetsonNANO-Setup-camera wiki!
 
-JetsonでCSIカメラの画像が赤みががるのを修正した設定ファイルに入れ替えます。
+JetsonでCSIカメラの画像が赤みががるのを修正した設定ファイルに入れ替えます。  
+作業するPATHはtmpでもユーザーディレクトリでも問題ないはずです。  
 
 `git clone https://github.com/txracing/JetsonNANO-Setup-camera.git`  
 
 以下のコマンドを実行
 ```
-
+sudo cp camera_overrides.isp /var/nvidia/nvcam/settings/
+sudo chmod 664 /var/nvidia/nvcam/settings/camera_overrides.isp
+sudo chown root:root /var/nvidia/nvcam/settings/camera_overrides.isp
+gst-launch-1.0 nvarguscamerasrc sensor_id=0 ! nvoverlaysink
 ```
